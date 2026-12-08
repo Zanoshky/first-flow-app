@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/home.jpg" width="320" alt="First Flow Home in Dusk: Warrior II as the pose of the day, the 5 min, 10 min and Full flow lengths, the Steady, Slow and Calm paces and a big Begin key">
+  <img src="docs/img/home.jpg" width="320" alt="First Flow Home in Dusk: Warrior II is the pose of the day. The 5 min, 10 min and Full flow lengths, the Steady, Slow and Calm paces and a big Begin key are below">
 </p>
 
 This repo is the public home for First Flow users: the user guide, bug reports and feature requests. The app itself is a paid Android app and its source is not here.
@@ -47,4 +47,4 @@ Prefer email? Write to support@zanoski.com.
 
 ## License
 
-The guide text and images in this repo are shared under [CC BY 4.0](LICENSE). The First Flow app itself is proprietary and is not covered by this license.
+[CC BY 4.0](LICENSE) covers the guide text and images in this repo. The First Flow app is proprietary. This license does not cover it.
