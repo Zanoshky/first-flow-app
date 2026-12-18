@@ -276,9 +276,7 @@ figcaption { margin-top: 10px; font-weight: 600; }
 figcaption span { display: block; font-weight: 400; color: var(--zs-soft); font-size: .9375rem; }
 .shots { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
 @media (min-width: 840px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
-figure.tv img { aspect-ratio: 16 / 9; border-radius: 14px; }
-.tvshots { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin: 24px 0 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .tvshots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) {
 .cards { display: grid; gap: 12px; margin-top: 24px; }
 @media (min-width: 840px) { .cards { grid-template-columns: 1fr 1fr; } }
 .card { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
@@ -302,7 +300,7 @@ footer .lic { flex-basis: 100%; font-size: .9375rem; }
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="34" height="34"><span>First Flow</span></a>
-    <nav aria-label="Guide pages"><a class="hide-s" href="index.html">Home</a><a class="hide-s" href="guide.html">Guide</a><a class="hide-s" href="faq.html">Questions</a><a class="hide-s" href="changelog.html">What's new</a><a class="hide-s" href="report.html" aria-current="page">Report a bug</a><a class="key" href="https://play.google.com/store/apps/details?id=com.zanoshky.firstflow&amp;referrer=utm_source%3Dgithub%26utm_medium%3Dguide%26utm_campaign%3Dfirst-flow-2026-11">Get the app</a></nav>
+    <nav aria-label="Guide pages"><a class="hide-s" href="index.html">Home</a><a class="hide-s" href="guide.html">Guide</a><a class="hide-s" href="cookbook.html">Cookbook</a><a class="hide-s" href="runbook.html">Runbook</a><a class="hide-s" href="faq.html">Questions</a><a class="hide-s" href="changelog.html">What's new</a><a class="hide-s" href="report.html" aria-current="page">Report a bug</a><a class="key" href="https://play.google.com/store/apps/details?id=com.zanoshky.firstflow&amp;referrer=utm_source%3Dgithub%26utm_medium%3Dguide%26utm_campaign%3Dfirst-flow-2026-11">Get the app</a></nav>
   </div>
 </header>
 <main id="main" class="page">
@@ -328,8 +326,8 @@ footer .lic { flex-basis: 100%; font-size: .9375rem; }
     <h2>What helps</h2>
     <dl class="rows plate">
       <div><dt>App version</dt><dd>Open Settings, About, or Android settings, Apps, First Flow.</dd></div>
-      <div><dt>Device and Android version</dt><dd>Open Android settings, About phone (on a TV, Settings, System, About).</dd></div>
-      <div><dt>Which screen</dt><dd>Say which screen you used: Home, the flow, the done screen, Poses, a pose by name, Science, Settings, the widget, the reminder, or the TV rail and remote.</dd></div>
+      <div><dt>Device and Android version</dt><dd>Open Android settings, About phone.</dd></div>
+      <div><dt>Which screen</dt><dd>Say which screen you used: Home, the flow, the done screen, Poses, a pose by name, Science, Settings, the widget or the reminder.</dd></div>
       <div><dt>Steps</dt><dd>Write what you did. Write one step on each line, so that we can do the same.</dd></div>
       <div><dt>Expected and actual</dt><dd>Write what you expected, and what happened.</dd></div>
       <div><dt>A picture or a recording</dt><dd>Add a screenshot or a short screen recording. Drag it into the form.</dd></div>
@@ -345,7 +343,7 @@ footer .lic { flex-basis: 100%; font-size: .9375rem; }
 <footer>
   <div class="wrap">
     <span>First Flow by <a href="https://zanoski.com">Marko Zanoski</a></span>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="guide.html">User guide</a><a href="faq.html">Questions</a><a href="changelog.html">What's new</a><a href="report.html" aria-current="page">Report a bug</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="guide.html">User guide</a><a href="cookbook.html">Cookbook</a><a href="runbook.html">Runbook</a><a href="faq.html">Questions</a><a href="changelog.html">What's new</a><a href="report.html" aria-current="page">Report a bug</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     <p class="lic">CC BY 4.0 covers the guide text and images. The First Flow app is proprietary.</p>
   </div>
 </footer>

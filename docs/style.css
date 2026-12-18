@@ -91,11 +91,7 @@ figcaption span { display: block; font-weight: 400; color: var(--zs-soft); font-
 .shots { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
 @media (min-width: 840px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
 
-/* TV screenshots: landscape, two across from 640px. */
-figure.tv img { aspect-ratio: 16 / 9; border-radius: 14px; }
-.tvshots { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin: 24px 0 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .tvshots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
+@media (min-width: 640px) { 
 /* Report cards */
 .cards { display: grid; gap: 12px; margin-top: 24px; }
 @media (min-width: 840px) { .cards { grid-template-columns: 1fr 1fr; } }

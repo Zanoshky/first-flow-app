@@ -21,7 +21,7 @@ This repo is the public home for First Flow users. It has the user guide, bug re
 
 ## Quick start
 
-1. Install First Flow from Google Play. It runs on Android 10 or newer, and on Android TV and Google TV.
+1. Install First Flow from Google Play. It runs on Android 10 or newer.
 2. On Home, pick 5 min, 10 min or the Full flow of 20 poses. Then pick a pace: Steady, Slow or Calm.
 3. Press Begin. Each pose has a short get ready time. Then you hold it for a few slow breaths.
 4. Breathe with the ring. It fills when you breathe in. It empties when you breathe out.
@@ -31,7 +31,9 @@ This repo is the public home for First Flow users. It has the user guide, bug re
 
 | Page | What is in it |
 | --- | --- |
-| [Guide](https://zanoshky.github.io/first-flow-app/guide.html) | Home, the flow, Poses, Science, Settings, the widget, the reminder and Android TV |
+| [Guide](https://zanoshky.github.io/first-flow-app/guide.html) | Home, the flow, Poses, Science, Settings, the widget, the reminder and the done screen |
+| [Cookbook](https://zanoshky.github.io/first-flow-app/cookbook.html) | Short recipes, a few taps each |
+| [Runbook](https://zanoshky.github.io/first-flow-app/runbook.html) | When something goes wrong: the problem, the cause and the fix |
 | [Questions](https://zanoshky.github.io/first-flow-app/faq.html) | Answers and fixes for common problems |
 | [Report a bug](https://zanoshky.github.io/first-flow-app/report.html) | What to include in a good report |
 

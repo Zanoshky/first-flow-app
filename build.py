@@ -12,7 +12,7 @@ REPO = "https://github.com/Zanoshky/first-flow-app"
 PLAY = "https://play.google.com/store/apps/details?id=com.zanoshky.firstflow&amp;referrer=utm_source%3Dgithub%26utm_medium%3Dguide%26utm_campaign%3Dfirst-flow-2026-11"
 SITE = "https://firstflow.zanoski.com"
 MAIL = "support@zanoski.com"
-NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("faq.html", "Questions"), ("changelog.html", "What's new"), ("report.html", "Report a bug")]
+NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("changelog.html", "What's new"), ("report.html", "Report a bug")]
 
 CSS = "\n".join((D / f).read_text() for f in ("tokens.css", "style.css"))
 CSS = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
@@ -28,20 +28,13 @@ def shot(img, alt, name, line, lazy=True):
             f'<figcaption>{name}<span>{line}</span></figcaption></figure>')
 
 
-def tv(img, alt, name, line):
-    stem = img.rsplit(".", 1)[0]
-    src = f'srcset="img/{stem}-480.webp 480w, img/{stem}-960.webp 960w" sizes="(min-width: 1140px) 540px, (min-width: 640px) 48vw, 100vw"'
-    return (f'<li><figure class="tv"><img src="img/{img}" {src} alt="{alt}" width="960" height="540" loading="lazy" decoding="async">'
-            f'<figcaption>{name}<span>{line}</span></figcaption></figure></li>')
-
-
 def page(name, title, desc, body):
     for bad in ("\u2014", "\u2013", " - "):
         if bad in body:
             raise SystemExit(f"{name}: dash {bad!r} in copy")
     nav = "".join(f'<a class="hide-s" href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in NAV)
     foot = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in
-                   [("index.html", "Home"), ("guide.html", "User guide"), ("faq.html", "Questions"), ("changelog.html", "What's new"),
+                   [("index.html", "Home"), ("guide.html", "User guide"), ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("changelog.html", "What's new"),
                     ("report.html", "Report a bug"), ("privacy.html", "Privacy"), ("terms.html", "Terms")])
     html = f"""<!doctype html>
 <html lang="en">
@@ -98,13 +91,15 @@ SOUND_ALT = "The Sound page in Dusk: Singing bowls and Voice guide are on. Under
 PRIVACY_ALT = "Privacy in Dusk: red ban chips show No ads, No tracking, No analytics, No crash reports, No error reports, No account, No AI and No internet. The page then lists the Notifications and Run at start up permissions. By design, the app denies internet, location, contacts, camera and microphone."
 LOOK_ALT = "The Look page in Dusk: Follow the phone, Blush, Dusk and Black tiles. Dusk is the choice."
 
-page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga for Android phones, tablets and TVs.", f"""
+page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga for Android phones and tablets.", f"""
     <p class="lbl">User guide</p>
     <h1>First Flow</h1>
     <p class="lede">Are you new to yoga? Press Begin. First Flow guides you through 20 gentle beginner poses, one breath at a time. It has a breath ring, soft singing bowls and a warm voice.</p>
-    <p class="lede">You pay once. There are no ads and no account. The app works fully offline. It runs on phones, tablets, Android TV and Google TV.</p>
+    <p class="lede">You pay once. There are no ads and no account. The app works fully offline. It runs on phones and tablets.</p>
     <div class="keys">
       <a class="key filled" href="guide.html">Read the guide</a>
+      <a class="key tonal" href="cookbook.html">Short recipes</a>
+      <a class="key tonal" href="runbook.html">Something not working?</a>
       <a class="key tonal" href="report.html">Report a bug or ask for a feature</a>
     </div>
     <ul class="shots">
@@ -113,13 +108,9 @@ page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga 
       <li>{shot("pose.jpg", POSE_ALT, "A pose", "Read the steps and find an easier way in.")}</li>
       <li>{shot("done.jpg", DONE_ALT, "Well done", "See your poses, minutes and breaths.")}</li>
     </ul>
-    <ul class="tvshots">
-      {tv("tv-home.jpg", "First Flow Home on a TV. The side rail is on the left. Warrior II is the pose of the day. You chose Full flow and Steady, with 22 min and 20 poses. Begin is in focus.", "On a TV", "Begin is in focus: press OK.")}
-      {tv("tv-flow.jpg", "The flow on a TV, holding Mountain, pose 1 of 20. The figure is on the left. The breath ring is beside Breathe out and Up next, Tree. The pause key is in focus. The hint says OK pauses, Back ends the flow.", "The flow on a TV", "OK pauses, Back ends.")}
-    </ul>
 """)
 
-page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses, Science and Settings, the widget, the reminder and Android TV.", f"""
+page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses, Science and Settings, the widget, the reminder and the done screen.", f"""
     <p class="lbl">Guide</p>
     <h1>How First Flow works</h1>
 
@@ -153,7 +144,7 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
           <div><dt>Previous and next</dt><dd>The keys on each side go back one pose or skip ahead.</dd></div>
           <div><dt>End the flow</dt><dd>Use the cross at the top left.</dd></div>
         </dl>
-        <p style="margin-top:16px">The screen stays on while the flow runs. A call pauses the flow. Another app that plays sound also pauses it. If you pull out the headphones, the flow also pauses. When you are ready, press play.</p>
+        <p style="margin-top:16px">A speaker key on the flow screen (Mute this flow) mutes the music, the bowls and the voice for this flow. Tap it again (Turn the sound back on) to bring the sound back. The screen stays on while the flow runs. A call pauses the flow. Another app that plays sound also pauses it. If you pull out the headphones, the flow also pauses. When you are ready, press play.</p>
       </div>
       {shot("flow.jpg", FLOW_ALT, "The flow", "The ring follows your breath.")}
     </div>
@@ -200,7 +191,7 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
     <div class="with-shot">
       <div class="doc">
         <h2>Settings</h2>
-        <p>Settings is the last item in the bar. It has cards of rows. Each row shows the current setting. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub where you left it. Privacy, Help and About are at the end.</p>
+        <p>Settings is the last item in the bar. It has cards of rows. Each row shows the current setting. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub where you left it. Privacy, Help, More apps and About are at the end.</p>
         <p><strong>New in 1.24:</strong> Nothing shows through the buttons at the bottom of the screen any more. Icons and marks stay readable in dark mode on every phone.</p>
         <p><strong>New in 1.23:</strong> More apps is one row in Settings. It opens the list of our apps on its own page. Hints, next step marks and live dots pulse a few times, then rest. Ambient looks draw at 30 frames a second. The app uses less battery and stays smooth.</p>
         <p><strong>New in 1.21:</strong> Chosen options show a rose border, not a tick. Choices in Settings open in a drawer, so pages are shorter. More apps lists all our apps. Home shows your new breath pace as soon as you return from Settings.</p>
@@ -231,24 +222,6 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
       </div>
       {shot("sound.jpg", SOUND_ALT, "Sound", "Bowls, voice and what plays under the flow.")}
     </div>
-
-    <div class="doc">
-      <h2>On Android TV and Google TV</h2>
-      <p>First Flow also runs on Android TV and Google TV. Start with one press. Use the remote to pause and to move through the flow. Use your phone to scan links.</p>
-      <dl class="rows plate">
-        <div><dt>The side rail</dt><dd>Home, Poses, Science and Settings are in a rail on the left, not in the bar.</dd></div>
-        <div><dt>Begin in focus</dt><dd>Home opens with Begin in focus, so OK starts the flow. A ring of light shows where you are.</dd></div>
-        <div><dt>The flow on the remote</dt><dd>OK pauses. Back ends the flow. The media keys of the remote work from anywhere in the flow. The play and pause key pauses and resumes the flow. Next or fast forward goes to the next pose. Previous or rewind goes to the pose before.</dd></div>
-        <div><dt>Open on your phone</dt><dd>A TV has no browser. Links in Settings (this guide, the report page, the privacy policy) end in a QR tag. They open a QR code. Point the camera of your phone at it to open the page there.</dd></div>
-        <div><dt>Not on a TV</dt><dd>The daily reminder, the widget and More are not on a TV. A TV starts in Dusk. Follow the phone reads Follow the TV.</dd></div>
-      </dl>
-    </div>
-    <ul class="tvshots">
-      {tv("tv-home.jpg", "First Flow Home on a TV. The side rail is on the left. Warrior II is the pose of the day. You chose Full flow and Steady, with 22 min and 20 poses. Begin is in focus.", "Home on a TV", "Begin is in focus.")}
-      {tv("tv-flow.jpg", "The flow on a TV, holding Mountain, pose 1 of 20. The figure is on the left. The breath ring is beside Breathe out and Up next, Tree. The pause key is in focus. The hint says OK pauses, Back ends the flow.", "The flow", "OK pauses, Back ends.")}
-      {tv("tv-poses.jpg", "Poses on a TV. A list is on the left, with Warrior II in focus. On the right are its figure, Hold 5 breaths each side and Start the flow here.", "Poses", "A list is beside a preview.")}
-      {tv("tv-settings.jpg", "Settings on a TV in two columns: Look, Practice with breath pace, get ready time and sound, Privacy, and Help with a QR code and the report and privacy rows.", "Settings", "Links open as QR codes.")}
-    </ul>
 
     <div class="with-shot">
       <div class="doc">
@@ -287,11 +260,8 @@ page("faq.html", "Questions", "Answers to common questions about First Flow, and
     <p>The reminder is off until you turn it on. If the Android notifications for First Flow are off, the switch stays off. Settings says so. Turn them on in the settings of your phone.</p>
     <p>There is no reminder on days when you already flowed. It can come a few minutes after the time you set. The app sets it again after a restart or an update.</p>
 
-    <h2>Where is the reminder on my TV?</h2>
-    <p>It is not there, on purpose. A TV shows almost no notifications. The widget and More are also not on a TV.</p>
-
     <h2>How do I add the widget?</h2>
-    <p>Go to Settings, Widget, Add the widget. Or tap the three dots at the top, then Add the widget. Or touch and hold your home screen, pick Widgets, then First Flow. Some home screens do not hold widgets.</p>
+    <p>Go to Settings, Widget, and tap the card with the widget. Or tap the three dots at the top, then Add the widget. Or touch and hold your home screen, pick Widgets, then First Flow. Some home screens do not hold widgets.</p>
 
     <h2>Does it need the internet?</h2>
     <p>No. It works fully offline and cannot connect at all. Every pose, voice clip and track is inside the app.</p>
@@ -308,11 +278,141 @@ page("faq.html", "Questions", "Answers to common questions about First Flow, and
     <h2>Is it a medical app?</h2>
     <p>No. First Flow is not a medical device. It does not diagnose, treat, cure, or prevent any medical condition.</p>
 
-    <h2>On a TV, how do I open a link?</h2>
-    <p>A TV has no browser, so a link opens a QR code. Point the camera of your phone at it to open the page on your phone.</p>
-
     <h2>Refunds</h2>
     <p>Google Play sells First Flow, so refunds follow the refund policy of Google Play.</p>
+    </div>
+""")
+
+page("cookbook.html", "Cookbook", "Short recipes for First Flow. Each one takes a few taps.", f"""
+    <div class="doc">
+    <p class="lbl">Cookbook</p>
+    <h1>Short recipes</h1>
+    <p class="lede">Each recipe takes only a few taps. The words in the recipes are the words on the screens of the app. The bar at the bottom has Home, Poses, Science and Settings.</p>
+
+    <h2>Do a short flow</h2>
+    <ol>
+      <li>Open Home. Under How long do you have?, tap 5 min or 10 min.</li>
+      <li>Pick Steady, Slow or Calm.</li>
+      <li>Tap Begin.</li>
+    </ol>
+    <p>A short flow has a new mix of poses each time. Full flow has all 20 poses in order.</p>
+
+    <h2>Change the breath pace</h2>
+    <ol>
+      <li>Open Settings. Tap Breath pace.</li>
+      <li>Pick Steady, Slow or Calm in the drawer.</li>
+    </ol>
+    <p>Home shows the new pace when you come back.</p>
+
+    <h2>Get more time to move into a pose</h2>
+    <ol>
+      <li>Open Settings. Tap Get ready time.</li>
+      <li>Pick 5 s, 7 s or 10 s.</li>
+    </ol>
+
+    <h2>Use only the breath, with no sound</h2>
+    <ol>
+      <li>Open Settings. Tap Sound.</li>
+      <li>Turn off Singing bowls and Voice guide.</li>
+      <li>Under the flow, pick Silence.</li>
+    </ol>
+    <p>To mute only one flow, tap the speaker key on the flow screen (Mute this flow). Tap it again (Turn the sound back on) to hear the sound again.</p>
+
+    <h2>Start from one pose</h2>
+    <ol>
+      <li>Open Poses and tap the pose.</li>
+      <li>Read its How to steps and its easier option.</li>
+      <li>Tap Start the flow here.</li>
+    </ol>
+
+    <h2>Get a daily reminder</h2>
+    <ol>
+      <li>Open Settings. Tap Daily reminder.</li>
+      <li>Turn on A gentle note each day.</li>
+      <li>When Android asks to send notifications, tap Allow.</li>
+      <li>Set the time.</li>
+    </ol>
+    <p>You can also answer Shall I remind you tomorrow? on the done screen. The reminder does not come on days when you already flowed.</p>
+
+    <h2>Add the widget</h2>
+    <ol>
+      <li>Open Settings. Tap Widget.</li>
+      <li>Tap the card with the widget. Android asks you to confirm.</li>
+    </ol>
+    <p>You can also tap the three dots at the top right of Home, then Add the widget. Or touch and hold your home screen, pick Widgets, then First Flow.</p>
+
+    <h2>Change the look</h2>
+    <ol>
+      <li>Open Settings. Tap Look.</li>
+      <li>Pick Follow the phone, Blush, Dusk or Black.</li>
+    </ol>
+    <p>Follow the phone shows Blush by day and Dusk at night.</p>
+
+    <h2>Change the language</h2>
+    <ol>
+      <li>Open Settings. Tap Language.</li>
+      <li>Pick a language, or follow the phone.</li>
+    </ol>
+    <p>The voice guide stays in English.</p>
+
+    <h2>Read why slow breathing helps</h2>
+    <ol>
+      <li>Open Science.</li>
+      <li>Tap Next, or swipe, to turn the four pages.</li>
+    </ol>
+    <p>First Flow is a gentle practice. It is not a treatment. Stop if anything hurts.</p>
+    </div>
+""")
+
+page("runbook.html", "Runbook", "What to do when something does not work in First Flow: the problem, the cause and the taps that fix it.", f"""
+    <div class="doc">
+    <p class="lbl">Runbook</p>
+    <h1>When something goes wrong</h1>
+    <p class="lede">Find the problem that you see. Read the cause. Then follow the taps. You can find more answers in the <a href="faq.html">questions</a>.</p>
+
+    <h2>I hear no sound</h2>
+    <p><strong>Cause:</strong> First Flow plays through the media volume of your phone. Or the sound is off in Settings. Or you muted this flow.</p>
+    <p><strong>Fix:</strong> Turn up the media volume. Open Settings, Sound and check Singing bowls, Voice guide and Under the flow. On the flow screen, check the speaker key. If it says Turn the sound back on, tap it.</p>
+
+    <h2>The flow paused by itself</h2>
+    <p><strong>Cause:</strong> A call or another app that plays sound pauses the flow. Pulling out the headphones also pauses it.</p>
+    <p><strong>Fix:</strong> Tap play when you are ready.</p>
+
+    <h2>The voice is quiet</h2>
+    <p><strong>Cause:</strong> The voice guide stays quiet while TalkBack runs, so you never hear two voices. Or Voice guide is off.</p>
+    <p><strong>Fix:</strong> Open Settings, Sound and turn on Voice guide. With TalkBack on, TalkBack says each step.</p>
+
+    <h2>The reminder does not come</h2>
+    <p><strong>Cause:</strong> The reminder is off until you turn it on. Or Android notifications are off for First Flow. Settings then says that notifications are off. There is no reminder on days when you already flowed.</p>
+    <p><strong>Fix:</strong> Open Settings, Daily reminder and turn on A gentle note each day. Turn on notifications for First Flow in the settings of your phone. The note can come a few minutes after the time that you set.</p>
+
+    <h2>I cannot add the widget</h2>
+    <p><strong>Cause:</strong> Some home screens do not hold widgets.</p>
+    <p><strong>Fix:</strong> Open Settings, Widget and tap the card with the widget. If your phone cannot add it that way, the page shows how to do it by hand: touch and hold your home screen, pick Widgets, then First Flow.</p>
+
+    <h2>A link does not open</h2>
+    <p><strong>Cause:</strong> The phone has no browser app.</p>
+    <p><strong>Fix:</strong> First Flow shows the address of the page in a note under the row that you tapped. Open that address in a browser on another device.</p>
+
+    <h2>The look does not change at night</h2>
+    <p><strong>Cause:</strong> Only Follow the phone changes between Blush and Dusk.</p>
+    <p><strong>Fix:</strong> Open Settings, Look and pick Follow the phone.</p>
+
+    <h2>The words are in the wrong language</h2>
+    <p><strong>Cause:</strong> You picked a language for First Flow. The voice guide is always in English.</p>
+    <p><strong>Fix:</strong> Open Settings, Language and pick Follow the phone, or the language that you want.</p>
+
+    <h2>A pose feels too hard</h2>
+    <p><strong>Cause:</strong> Every body is different.</p>
+    <p><strong>Fix:</strong> Stop if anything hurts. Open Poses, tap the pose and read its easier option. In Settings, pick a slower pace or a longer Get ready time. If you have a health condition or are pregnant, ask your doctor first.</p>
+
+    <h2>The app is on a new phone and my settings are gone</h2>
+    <p><strong>Cause:</strong> First Flow keeps your look, pace, sounds and reminder time only on your phone. They move only through the backup of Android, if you use it.</p>
+    <p><strong>Fix:</strong> Install First Flow from Google Play with the same Google account. Then pick your settings again. Turn the reminder on again.</p>
+
+    <h2>Purchases and refunds</h2>
+    <p><strong>Cause:</strong> You pay once, on Google Play. First Flow has no subscription, no account and no in-app purchase. So there is nothing to restore inside the app.</p>
+    <p><strong>Fix:</strong> To get the app on a new phone, sign in to Google Play with the account that bought it and install First Flow. For a refund, use the refund policy of Google Play. If you need help, write to <span class="mail">{MAIL}</span> (<a href="mailto:{MAIL}">write an email</a>).</p>
     </div>
 """)
 
@@ -337,8 +437,8 @@ page("report.html", "Report a bug", "How to report a First Flow bug or ask for a
     <h2>What helps</h2>
     <dl class="rows plate">
       <div><dt>App version</dt><dd>Open Settings, About, or Android settings, Apps, First Flow.</dd></div>
-      <div><dt>Device and Android version</dt><dd>Open Android settings, About phone (on a TV, Settings, System, About).</dd></div>
-      <div><dt>Which screen</dt><dd>Say which screen you used: Home, the flow, the done screen, Poses, a pose by name, Science, Settings, the widget, the reminder, or the TV rail and remote.</dd></div>
+      <div><dt>Device and Android version</dt><dd>Open Android settings, About phone.</dd></div>
+      <div><dt>Which screen</dt><dd>Say which screen you used: Home, the flow, the done screen, Poses, a pose by name, Science, Settings, the widget or the reminder.</dd></div>
       <div><dt>Steps</dt><dd>Write what you did. Write one step on each line, so that we can do the same.</dd></div>
       <div><dt>Expected and actual</dt><dd>Write what you expected, and what happened.</dd></div>
       <div><dt>A picture or a recording</dt><dd>Add a screenshot or a short screen recording. Drag it into the form.</dd></div>

@@ -19,7 +19,7 @@ body:
   - type: input
     id: phone
     attributes:
-      label: Phone, tablet or TV model
+      label: Phone or tablet model
       description: Android settings, About phone.
       placeholder: Pixel 8
     validations:
@@ -58,11 +58,6 @@ body:
         - "more (add the widget)"
         - "home screen widget"
         - "accessibility (talkback, large text)"
-        - "tv: home and side rail"
-        - "tv: the flow and remote keys"
-        - "tv: poses"
-        - "tv: settings sheets"
-        - "tv: qr codes (open on your phone)"
         - "other"
     validations:
       required: true

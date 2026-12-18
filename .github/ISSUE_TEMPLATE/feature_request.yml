@@ -43,11 +43,6 @@ body:
         - "more (add the widget)"
         - "home screen widget"
         - "accessibility (talkback, large text)"
-        - "tv: home and side rail"
-        - "tv: the flow and remote keys"
-        - "tv: poses"
-        - "tv: settings sheets"
-        - "tv: qr codes (open on your phone)"
         - "other"
     validations:
       required: true
