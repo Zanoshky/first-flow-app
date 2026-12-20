@@ -95,7 +95,7 @@ page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga 
     <p class="lbl">User guide</p>
     <h1>First Flow</h1>
     <p class="lede">Are you new to yoga? Press Begin. First Flow guides you through 20 gentle beginner poses, one breath at a time. It has a breath ring, soft singing bowls and a warm voice.</p>
-    <p class="lede">You pay once. There are no ads and no account. The app works fully offline. It runs on phones and tablets.</p>
+    <p class="lede">First Flow is free with five gentle poses. Pro is one payment and adds the other 15 poses and the 5 and 10 minute flows. There are no ads and no account. The app works fully offline. It runs on phones and tablets.</p>
     <div class="keys">
       <a class="key filled" href="guide.html">Read the guide</a>
       <a class="key tonal" href="cookbook.html">Short recipes</a>
@@ -119,8 +119,8 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
         <h2>Start in one tap</h2>
         <p>First Flow opens on Home. Home greets you by the time of day. It shows the pose of the day in its arch and asks how long you have. Pick a length and a pace. Then press Begin.</p>
         <dl class="rows plate">
-          <div><dt>5 min and 10 min</dt><dd>Each flow has a new mix of standing, floor and seated poses.</dd></div>
-          <div><dt>Full flow</dt><dd>The flow has all 20 poses in order. It takes approximately 20 minutes.</dd></div>
+          <div><dt>5 min and 10 min</dt><dd>Each flow has a new mix of standing, floor and seated poses. These two lengths are part of Pro.</dd></div>
+          <div><dt>Full flow</dt><dd>With Pro, the flow has all 20 poses in order and takes approximately 20 minutes. Without Pro, it has the five free poses and takes approximately 6 minutes.</dd></div>
           <div><dt>Steady</dt><dd>You breathe in for 4 and out for 4.</dd></div>
           <div><dt>Slow</dt><dd>You breathe in for 5 and out for 5.</dd></div>
           <div><dt>Calm</dt><dd>You breathe in for 4 and out for 6. The longer out breath helps you settle.</dd></div>
@@ -278,8 +278,17 @@ page("faq.html", "Questions", "Answers to common questions about First Flow, and
     <h2>Is it a medical app?</h2>
     <p>No. First Flow is not a medical device. It does not diagnose, treat, cure, or prevent any medical condition.</p>
 
+    <h2>Is First Flow free?</h2>
+    <p>Yes. The app is free. Mountain, Cat, Cow, Child's Pose and Corpse Pose are free for good, with the voice guide, music, breath sync, the Science pages, the reminder, the widget and every look.</p>
+
+    <h2>What does Pro add?</h2>
+    <p>Pro adds the other 15 poses and the 5 and 10 minute flows. Pro is one payment on Google Play. There is no subscription and no account. A pose or a length with a padlock opens Pro. You also find Pro in Settings.</p>
+
+    <h2>I bought First Flow before it was free. Do I pay again?</h2>
+    <p>No. If you installed First Flow before 22 December 2026, Pro is yours on that phone with nothing to pay. Settings shows Included with your copy. If you install it again or move to a new phone, write to <span class="mail">{MAIL}</span> and we send you a code for Pro.</p>
+
     <h2>Refunds</h2>
-    <p>Google Play sells First Flow, so refunds follow the refund policy of Google Play.</p>
+    <p>Google Play sells Pro, so refunds follow the refund policy of Google Play.</p>
     </div>
 """)
 
@@ -295,7 +304,20 @@ page("cookbook.html", "Cookbook", "Short recipes for First Flow. Each one takes 
       <li>Pick Steady, Slow or Calm.</li>
       <li>Tap Begin.</li>
     </ol>
-    <p>A short flow has a new mix of poses each time. Full flow has all 20 poses in order.</p>
+    <p>A short flow has a new mix of poses each time. Full flow has all 20 poses in order. The short flows are part of Pro.</p>
+
+    <h2>Get Pro</h2>
+    <ol>
+      <li>Open Settings. Tap See what Pro adds.</li>
+      <li>Tap Get Pro and pay in the Google Play sheet.</li>
+    </ol>
+    <p>All 20 poses and the short flows open at once. A pose or a length with a padlock opens the same sheet.</p>
+
+    <h2>Get Pro back on a new phone</h2>
+    <ol>
+      <li>Sign in to Google Play with the account that bought Pro.</li>
+      <li>Open Settings. Tap See what Pro adds, then Restore purchase.</li>
+    </ol>
 
     <h2>Change the breath pace</h2>
     <ol>
@@ -411,8 +433,8 @@ page("runbook.html", "Runbook", "What to do when something does not work in Firs
     <p><strong>Fix:</strong> Install First Flow from Google Play with the same Google account. Then pick your settings again. Turn the reminder on again.</p>
 
     <h2>Purchases and refunds</h2>
-    <p><strong>Cause:</strong> You pay once, on Google Play. First Flow has no subscription, no account and no in-app purchase. So there is nothing to restore inside the app.</p>
-    <p><strong>Fix:</strong> To get the app on a new phone, sign in to Google Play with the account that bought it and install First Flow. For a refund, use the refund policy of Google Play. If you need help, write to <span class="mail">{MAIL}</span> (<a href="mailto:{MAIL}">write an email</a>).</p>
+    <p><strong>Cause:</strong> Pro is one payment on Google Play. Google Play keeps the purchase with your Google account. The app asks Google Play for it each time it starts.</p>
+    <p><strong>Fix:</strong> On a new phone, sign in to Google Play with the account that bought Pro and install First Flow. Then open Settings, Pro and tap Restore purchase. If you had First Flow before it was free and Pro is gone after a new install, write to us for a code. For a refund, use the refund policy of Google Play. If you need help, write to <span class="mail">{MAIL}</span> (<a href="mailto:{MAIL}">write an email</a>).</p>
     </div>
 """)
 
