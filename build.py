@@ -285,7 +285,7 @@ page("faq.html", "Questions", "Answers to common questions about First Flow, and
     <p>Pro adds the other 15 poses and the 5 and 10 minute flows. Pro is one payment on Google Play. There is no subscription and no account. A pose or a length with a padlock opens Pro. You also find Pro in Settings.</p>
 
     <h2>I bought First Flow before it was free. Do I pay again?</h2>
-    <p>No. If you installed First Flow before 22 December 2026, Pro is yours on that phone with nothing to pay. Settings shows Included with your copy. If you install it again or move to a new phone, write to <span class="mail">{MAIL}</span> and we send you a code for Pro.</p>
+    <p>No. If you installed First Flow before 20 December 2026 at 20:00 Vienna time, Pro is yours on that phone with nothing to pay. Settings shows Included with your copy. If you install it again or move to a new phone, write to <span class="mail">{MAIL}</span> and we send you a code for Pro.</p>
 
     <h2>Refunds</h2>
     <p>Google Play sells Pro, so refunds follow the refund policy of Google Play.</p>
