@@ -4,6 +4,7 @@
 The look is the Zanoshky Standard, the same as firstflow.zanoski.com: docs/tokens.css is a copy of the house
 tokens (never edit it here), docs/style.css maps them to First Flow's rose looks and holds the guide's own parts. Both are inlined into every page so no
 stylesheet holds up the first paint. Every screenshot in docs/img is a real capture of the app."""
+import json
 import re
 from pathlib import Path
 
@@ -11,6 +12,8 @@ D = Path(__file__).parent / "docs"
 REPO = "https://github.com/Zanoshky/first-flow-app"
 PLAY = "https://play.google.com/store/apps/details?id=com.zanoshky.firstflow&amp;referrer=utm_source%3Dgithub%26utm_medium%3Dguide%26utm_campaign%3Dfirst-flow-2026-11"
 SITE = "https://firstflow.zanoski.com"
+BASE = "https://zanoshky.github.io/first-flow-app/"
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.zanoshky.firstflow"
 MAIL = "support@zanoski.com"
 NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("changelog.html", "What's new"), ("report.html", "Report a bug")]
 
@@ -28,10 +31,11 @@ def shot(img, alt, name, line, lazy=True):
             f'<figcaption>{name}<span>{line}</span></figcaption></figure>')
 
 
-def page(name, title, desc, body):
+def page(name, title, desc, body, full_title=None, ld=None):
     for bad in ("\u2014", "\u2013", " - "):
         if bad in body:
             raise SystemExit(f"{name}: dash {bad!r} in copy")
+    ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n" if ld else ""
     nav = "".join(f'<a class="hide-s" href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in NAV)
     foot = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in
                    [("index.html", "Home"), ("guide.html", "User guide"), ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("changelog.html", "What's new"),
@@ -41,16 +45,18 @@ def page(name, title, desc, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title} · First Flow user guide</title>
+<title>{full_title or title + " · First Flow user guide"}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{BASE if name == "index.html" else BASE + name}">
 <meta name="theme-color" content="#fbf5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120a0e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="{title} · First Flow user guide">
+<meta property="og:title" content="{full_title or title + " · First Flow user guide"}">
 <meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE if name == "index.html" else BASE + name}">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jetbrains-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}</style>
+{ld_tag}<style>{CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,9 +97,18 @@ SOUND_ALT = "The Sound page in Dusk: Singing bowls and Voice guide are on. Under
 PRIVACY_ALT = "Privacy in Dusk: red ban chips show No ads, No tracking, No analytics, No crash reports, No error reports, No account, No AI and No internet. The page then lists the Notifications and Run at start up permissions. By design, the app denies internet, location, contacts, camera and microphone."
 LOOK_ALT = "The Look page in Dusk: Follow the phone, Blush, Dusk and Black tiles. Dusk is the choice."
 
-page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga for Android phones and tablets.", f"""
+HOME_LD = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "First Flow",
+           "operatingSystem": "Android 10 or later", "applicationCategory": "HealthApplication",
+           "description": "Free beginner yoga app for Android with 20 gentle poses, a breath ring, singing bowls and a voice. Five poses are free. It works offline, with no ads and no account.",
+           "url": PLAY_URL,
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR",
+                      "description": "Free download with five free poses. Optional one time Pro purchase, 2.49 EUR (1.99 EUR in countries with lower prices). No subscription."},
+           "publisher": {"@type": "Person", "name": "Marko Zanoški", "url": "https://zanoski.com"}}
+
+page("index.html", "Home", "First Flow is a free beginner yoga app for Android 10 and up. Five poses are free and a one time Pro adds the rest. Offline, no ads, no account.", f"""
     <p class="lbl">User guide</p>
     <h1>First Flow</h1>
+    <p class="lede">First Flow (on Google Play as Beginner Yoga: First Flow, by Marko Zanoski) is a free beginner yoga app for Android 10 and up. It is for people who are new to yoga. It has 20 gentle poses in one guided flow, with a breath ring, singing bowls and a voice. Five poses are free. Pro is one payment of 2.49 EUR, or 1.99 EUR in countries with lower prices, and adds the other 15 poses and the 5 and 10 minute flows. There is no subscription. The app has no ads, no account and no internet permission, so it works offline. <a href="{PLAY}">Get it on Google Play</a>.</p>
     <p class="lede">Are you new to yoga? Press Begin. First Flow guides you through 20 gentle beginner poses, one breath at a time. It has a breath ring, soft singing bowls and a warm voice.</p>
     <p class="lede">First Flow is free with five gentle poses. Pro is one payment and adds the other 15 poses and the 5 and 10 minute flows. There are no ads and no account. The app works fully offline. It runs on phones and tablets.</p>
     <div class="keys">
@@ -108,7 +123,7 @@ page("index.html", "Home", "The user guide for First Flow, gentle beginner yoga 
       <li>{shot("pose.jpg", POSE_ALT, "A pose", "Read the steps and find an easier way in.")}</li>
       <li>{shot("done.jpg", DONE_ALT, "Well done", "See your poses, minutes and breaths.")}</li>
     </ul>
-""")
+""", full_title="First Flow: free beginner yoga app for Android, offline, no ads", ld=HOME_LD)
 
 page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses, Science and Settings, the widget, the reminder and the done screen.", f"""
     <p class="lbl">Guide</p>
@@ -471,3 +486,8 @@ page("report.html", "Report a bug", "How to report a First Flow bug or ask for a
     <p>If you do not want to use GitHub, write to <span class="mail">{MAIL}</span> (<a href="mailto:{MAIL}">write an email</a>).</p>
     </div>
 """)
+
+# sitemap.xml: every page of the guide with an absolute URL.
+_pages = sorted(p.name for p in D.glob("*.html"))
+(D / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{BASE if n == 'index.html' else BASE + n}</loc></url>\n" for n in _pages) + "</urlset>\n")
