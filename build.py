@@ -92,7 +92,7 @@ POSES_ALT = "Poses in Dusk: 20 gentle poses, in the order you flow them. Tap one
 SCIENCE_ALT = "Science page 1 of 4 in Dusk: Slow breathing, 10 or fewer breaths a minute. A chart marks Steady, Slow and Calm. A short summary of the research is below."
 DONE_ALT = "The done screen in Blush. Corpse Pose is in its arch. The text says Flow complete, Well done. and Stay in the quiet a little longer, then rise slowly. The screen shows 20 poses, 22 minutes and 141 breaths. Then comes the card A little ritual, Shall I remind you tomorrow?"
 WIDGET_ALT = "An Android home screen with the First Flow widget. It shows the pose of the day, Standing Forward Fold, the line 5 min, Steady, Done today, and a Begin key."
-SETTINGS_ALT = "Settings in Dusk: Look is set to Dusk. Practice has Breath pace, Get ready time, Sound and Daily reminder. A note says that yoga must never hurt. Privacy is at the end."
+SETTINGS_ALT = "Settings in the light look: Look says Follow the phone and Language says English. Practice has How a flow works, Breath pace, Get ready time, Sound and Daily reminder. Each row is a title and one short line."
 SOUND_ALT = "The Sound page in Dusk: Singing bowls and Voice guide are on. Under the flow, the choice is Calm music. The other choices are Singing bowl bath and Silence."
 PRIVACY_ALT = "Privacy in Dusk: red ban chips show No ads, No tracking, No analytics, No crash reports, No error reports, No account, No AI and No internet. The page then lists the Notifications and Run at start up permissions. By design, the app denies internet, location, contacts, camera and microphone."
 LOOK_ALT = "The Look page in Dusk: Follow the phone, Blush, Dusk and Black tiles. Dusk is the choice."
@@ -177,7 +177,7 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
       <div class="doc">
         <h2>Poses</h2>
         <p>Poses lists all 20 poses in the order you flow them: Mountain, Tree, Chair, Standing Forward Fold, Warrior I, Warrior II, Triangle, Low Lunge, Plank, Downward Facing Dog, Cobra, Cat, Cow, Child's Pose, Easy Seat, Butterfly, Seated Forward Fold, Bridge, Knees to Chest and Corpse Pose.</p>
-        <p>Tap a pose to open its page. The page shows its Sanskrit name and how long you hold it. It has three short How to steps in plain words. It also has an easier option, so you can go at your own pace. Start the flow here starts the flow from that pose. Previous and next go to the poses around it.</p>
+        <p>Tap a pose to open its page. The page shows its Sanskrit name and how long you hold it. It has three short How to steps in plain words. It also has an easier option, so you can go at your own pace. Start the flow here starts the flow from that pose. Previous and next go to the poses around it. Without Pro, a pose that is part of Pro shows a lock. Tap it, or Previous or Next toward it, to open the Pro sheet.</p>
       </div>
       {shot("poses.jpg", POSES_ALT, "Poses", "All 20, in flow order.")}
     </div>
@@ -185,7 +185,7 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
     <div class="with-shot">
       <div class="doc">
         <h2>Science</h2>
-        <p>Science has four short pages. Each page has one finding and a clear chart. The first page is about slow breathing at 10 or fewer breaths a minute. The second is about heart and breath at 6 a minute. The third is about the long out breath. The fourth is about a little every day.</p>
+        <p>Science has four short pages. Each page has one finding and a clear chart. The first page is about slow breathing at 10 or fewer breaths a minute. The second is about heart and breath at 6 a minute. The third is about the long out breath. The fourth is about a little every day. Its bar shows the minutes of the flow that you can play.</p>
         <p>The charts mark the pace you chose. To turn the pages, use Previous and Next, or swipe.</p>
         <p>First Flow is a gentle practice. It is not a treatment. Stop if anything hurts. If you are not sure, ask a doctor.</p>
       </div>
@@ -206,7 +206,12 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
     <div class="with-shot">
       <div class="doc">
         <h2>Settings</h2>
-        <p>Settings is the last item in the bar. It has cards of rows. Each row shows the current setting. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub where you left it. Privacy, Help, More apps and About are at the end.</p>
+        <p>Settings is the last item in the bar. It has cards of rows. Each row is a title and one short line, such as what is set now. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub where you left it. Privacy, Help, More apps and About are at the end.</p>
+        <p><strong>New in 1.33:</strong> Pro shows on every screen as soon as you buy it. A locked pose opens the Pro sheet, also from Previous and Next. The widget plays only the poses that you have. The Language page stays visible when you pick the language of the phone. The Pro page keeps its place when Google Play answers.</p>
+        <p><strong>New in 1.32:</strong> Every row in Settings is a title and one short line, in every language. Sound shows what plays under the flow.</p>
+        <p><strong>New in 1.31:</strong> A new light look in soft rose and white, easier to read. Done is rose everywhere.</p>
+        <p><strong>New in 1.30:</strong> Help has Self check and Share debug bundle. Credits are bullets. The Pro row says Unlocked. Thank you.</p>
+        <p><strong>New in 1.29:</strong> Each group in Settings can show a short question. Tap it to read the answer. Choices open in a drawer. A new page, How a flow works, shows with a picture what happens in a flow.</p>
         <p><strong>New in 1.24:</strong> Nothing shows through the buttons at the bottom of the screen any more. Icons and marks stay readable in dark mode on every phone.</p>
         <p><strong>New in 1.23:</strong> More apps is one row in Settings. It opens the list of our apps on its own page. Hints, next step marks and live dots pulse a few times, then rest. Ambient looks draw at 30 frames a second. The app uses less battery and stays smooth.</p>
         <p><strong>New in 1.21:</strong> Chosen options show a rose border, not a tick. Choices in Settings open in a drawer, so pages are shorter. More apps lists all our apps. Home shows your new breath pace as soon as you return from Settings.</p>
@@ -215,16 +220,21 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
         <p><strong>New in 1.13:</strong> Page titles are smaller. More of each page fits on the screen.</p>
         <p><strong>New in 1.12:</strong> Settings is tidier. About and the widget have pages of their own. Privacy, Help and About are at the end.</p>
         <dl class="rows plate">
-          <div><dt>Look</dt><dd>Follow the phone shows Blush by day and Dusk at night. Blush is warm white paper with deep rose. Dusk is deep plum, nearly black, with rose. Black is true black for OLED, with rose.</dd></div>
+          <div><dt>Look</dt><dd>Opens a drawer. Follow the phone shows Blush by day and Dusk at night. Blush is soft rose and white. Dusk is deep plum, nearly black, with rose. Black is true black for OLED, with rose.</dd></div>
           <div><dt>Language</dt><dd>Pick the language of First Flow, or follow the phone. The page lists every language that the app has words for. Each language shows its own name. Pose names and cues follow your pick. The voice guide stays in English.</dd></div>
+          <div><dt>How a flow works</dt><dd>A page with a picture of four poses in a row, a voice and a bowl. Two questions answer what happens in a flow and why you breathe slowly.</dd></div>
           <div><dt>Breath pace</dt><dd>Pick Steady, Slow or Calm. Every pace is under ten breaths a minute. The research studies this slow breathing.</dd></div>
           <div><dt>Get ready time</dt><dd>Pick 5, 7 or 10 seconds before each pose. Use the time to find your shape.</dd></div>
-          <div><dt>Sound</dt><dd>Singing bowls: A soft ring marks each new step. Voice guide: A warm voice reads each pose and its cues. Under the flow: Pick Calm music, a Singing bowl bath, or Silence.</dd></div>
+          <div><dt>Sound</dt><dd>The row shows what plays under the flow. The page has Singing bowls: A soft ring marks each new step. Voice guide: A warm voice reads each pose and its cues. Under the flow: Pick Calm music, a Singing bowl bath, or Silence.</dd></div>
           <div><dt>Daily reminder</dt><dd>The app sends a gentle note each day. Set its time here.</dd></div>
           <div><dt>Widget</dt><dd>This row opens its own page. Add the widget to your home screen there.</dd></div>
-          <div><dt>Privacy</dt><dd>The page shows the promises as red ban chips. It also shows the three permissions and why the app needs them. It shows where the app keeps your practice. It has the full privacy policy.</dd></div>
-          <div><dt>Help</dt><dd>Help has this guide, the report page and the privacy policy.</dd></div>
-          <div><dt>About</dt><dd>This row opens its own page, last in the list. It shows the version. Every pose, voice clip and track is inside the app, so the app does not fetch or send anything.</dd></div>
+          <div><dt>Pro</dt><dd>The row says See what Pro adds. If you have Pro, it says Pro and Unlocked. Thank you. The page shows what you get, the price in your country and Restore purchase. If you had First Flow before 20 December 2026 at 20:00 Vienna time, it says so, and all 20 poses are yours.</dd></div>
+          <div><dt>Privacy</dt><dd>The row says Three permissions. The page shows the promises as red ban chips. It also shows the three permissions and why the app needs them. It shows where the app keeps your practice. It has the full privacy policy.</dd></div>
+          <div><dt>Self check</dt><dd>Reads your setup and changes nothing. It shows each thing with a mark and a word: OK, Note or Needs a look. Check again reads it once more. Copy result copies it for a support mail. It holds settings as on or off and no more.</dd></div>
+          <div><dt>Help</dt><dd>Help has this guide, Report a bug or idea, and the privacy policy.</dd></div>
+          <div><dt>Share debug bundle</dt><dd>Under the question What is in the debug bundle? One button makes a text file with the app version, the phone model, which settings are on or off and the last events. It holds no names, titles or typed text. The share sheet opens, and the file goes where you send it.</dd></div>
+          <div><dt>More apps</dt><dd>Other apps by Zanoshky, each with its icon, its name and one short line.</dd></div>
+          <div><dt>About</dt><dd>This row opens its own page, last in the list. It shows the version and the credits. Every pose, voice clip and track is inside the app, so the app does not fetch or send anything.</dd></div>
         </dl>
       </div>
       {shot("settings.jpg", SETTINGS_ALT, "Settings", "Look, practice, privacy and help.")}
@@ -242,7 +252,7 @@ page("guide.html", "Guide", "How to use First Flow: Home, the guided flow, Poses
       <div class="doc">
         <h2>Privacy</h2>
         <p>First Flow has no ads, no tracking, no analytics, no crash reports, no account, no AI and no internet. It does not ask for internet access. So Android does not let it reach the network.</p>
-        <p>It asks for two permissions, both for the reminder. The first is notifications. It asks only after you say yes to the reminder. The second is Run at start up. It sets the reminder again after a restart or an update.</p>
+        <p>It asks for three permissions. Two are for the reminder. The first is notifications. It asks only after you say yes to the reminder. The second is Run at start up. It sets the reminder again after a restart or an update. The third is Google Play purchases. It lets First Flow ask the Play Store app on your phone whether Pro is bought. First Flow itself still has no internet access.</p>
         <p>The app keeps your look, pace, sounds and reminder time in its own storage on your phone. See the <a href="privacy.html">privacy policy</a>.</p>
 
         <h2>Accessibility</h2>
